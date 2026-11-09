@@ -46,6 +46,7 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -64,6 +65,7 @@ import com.example.trashoclock.ui.theme.Ink
 import com.example.trashoclock.ui.theme.Mint
 import com.example.trashoclock.ui.theme.Placeholder
 import com.example.trashoclock.ui.theme.TextMuted
+import com.example.trashoclock.ui.theme.SurfaceColor
 import com.example.trashoclock.ui.theme.TrashOClockTheme
 import com.example.trashoclock.ui.theme.poppins
 
@@ -130,7 +132,7 @@ fun ChatScreen(
                     .padding(horizontal = 32.dp)
             ) {
                 Text(
-                    "No messages yet. Start the conversation!",
+                    stringResource(R.string.chat_empty),
                     style = poppins(13),
                     color = TextMuted,
                     textAlign = TextAlign.Center,
@@ -163,13 +165,13 @@ private fun Header(onBack: () -> Unit) {
     ) {
         Image(
             painter = painterResource(R.drawable.ic_back),
-            contentDescription = "Back to Home",
+            contentDescription = stringResource(R.string.back_to_home),
             modifier = Modifier
                 .offset(12.dp, 56.dp)
                 .clip(RoundedCornerShape(22.dp))
                 .clickable(onClick = onBack)
         )
-        Text("Public Chat", style = poppins(20, FontWeight.Medium), color = Color.White, modifier = Modifier.offset(60.dp, 60.dp))
+        Text(stringResource(R.string.public_chat), style = poppins(20, FontWeight.Medium), color = Color.White, modifier = Modifier.offset(60.dp, 60.dp))
     }
 }
 
@@ -211,7 +213,7 @@ private fun MyMessage(message: ChatMessage) {
                 .padding(horizontal = 11.dp, vertical = 8.dp)
         )
         message.time?.let {
-            Text("$it · You", style = poppins(10), color = TextMuted, modifier = Modifier.padding(top = 5.dp))
+            Text(stringResource(R.string.chat_you, it), style = poppins(10), color = TextMuted, modifier = Modifier.padding(top = 5.dp))
         }
     }
 }
@@ -246,12 +248,12 @@ private fun InputBar(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .height(46.dp)
-                        .background(Color.White, RoundedCornerShape(23.dp))
+                        .background(SurfaceColor, RoundedCornerShape(23.dp))
                         .border(1.dp, FieldBorder, RoundedCornerShape(23.dp))
                         .padding(start = 19.dp, end = 13.dp)
                 ) {
                     Box(Modifier.weight(1f)) {
-                        if (value.isEmpty()) Text("Aa", style = poppins(14), color = Placeholder)
+                        if (value.isEmpty()) Text(stringResource(R.string.chat_hint), style = poppins(14), color = Placeholder)
                         inner()
                     }
                     Image(painterResource(R.drawable.ic_emoji), contentDescription = null)
@@ -260,7 +262,7 @@ private fun InputBar(
         )
         Image(
             painter = painterResource(R.drawable.ic_send),
-            contentDescription = "Send",
+            contentDescription = stringResource(R.string.send),
             modifier = Modifier
                 .clip(RoundedCornerShape(23.dp))
                 .clickable(onClick = onSend)

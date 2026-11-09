@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
@@ -110,7 +111,7 @@ fun SplashScreen(onFinished: () -> Unit) {
                 LoadingBar(width = 44.dp)
             }
             Spacer(Modifier.height(44.dp))
-            Text(text = "Loading…", style = poppins(13, FontWeight.Medium), color = TextMuted)
+            Text(text = stringResource(R.string.loading), style = poppins(13, FontWeight.Medium), color = TextMuted)
         }
     }
 }

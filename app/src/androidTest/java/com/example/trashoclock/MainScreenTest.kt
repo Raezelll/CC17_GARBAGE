@@ -29,7 +29,7 @@ class MainScreenTest {
 
     @Before
     fun setUp() {
-        rule.setContent { TrashOClockTheme { MainScreen() } }
+        rule.setContent { TrashOClockTheme { MainScreen(onSignedOut = {}, onOpenSettings = {}) } }
     }
 
     @Test

@@ -24,7 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -34,7 +34,6 @@ import androidx.compose.ui.unit.sp
 import com.example.trashoclock.R
 import com.example.trashoclock.ui.components.Layer
 import com.example.trashoclock.ui.components.StatusBarIcons
-import com.example.trashoclock.ui.components.showComingSoon
 import com.example.trashoclock.ui.theme.Blush
 import com.example.trashoclock.ui.theme.Green
 import com.example.trashoclock.ui.theme.HeaderGreen
@@ -47,9 +46,8 @@ import com.example.trashoclock.ui.theme.TrashOClockTheme
 import com.example.trashoclock.ui.theme.poppins
 
 @Composable
-fun WelcomeScreen(onSignUp: () -> Unit) {
+fun WelcomeScreen(onSignUp: () -> Unit, onLogin: () -> Unit) {
     StatusBarIcons(dark = false)
-    val context = LocalContext.current
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -69,15 +67,15 @@ fun WelcomeScreen(onSignUp: () -> Unit) {
             colors = ButtonDefaults.buttonColors(containerColor = Green, contentColor = Color.White),
             modifier = Modifier.size(width = 290.dp, height = 56.dp)
         ) {
-            Text("SIGN UP", style = poppins(22, FontWeight.Medium))
+            Text(stringResource(R.string.sign_up), style = poppins(22, FontWeight.Medium))
         }
         Spacer(Modifier.height(18.dp))
-        Text("Already have an Account?", style = poppins(13), color = TextDark)
+        Text(stringResource(R.string.have_account), style = poppins(13), color = TextDark)
         Text(
-            "Login",
+            stringResource(R.string.login_link),
             style = poppins(14, FontWeight.Medium),
             color = LinkBlue,
-            modifier = Modifier.clickable { showComingSoon(context) }
+            modifier = Modifier.clickable(onClick = onLogin)
         )
         Spacer(Modifier.height(24.dp))
     }
@@ -93,10 +91,10 @@ private fun Header() {
             .background(HeaderGreen, RoundedCornerShape(bottomStart = 36.dp, bottomEnd = 36.dp))
             .padding(top = 64.dp, bottom = 4.dp)
     ) {
-        Text("Welcome to", style = poppins(26, FontWeight.Bold), color = PaleGreen)
-        Text("TRASH O’ CLOCK", style = poppins(32, FontWeight.Bold), color = Pink)
+        Text(stringResource(R.string.welcome_to), style = poppins(26, FontWeight.Bold), color = PaleGreen)
+        Text(stringResource(R.string.app_name_caps), style = poppins(32, FontWeight.Bold), color = Pink)
         Text(
-            "Bin there, done that.\nNever have piled up garbage and missed truck again with your garbage collection companion!",
+            stringResource(R.string.welcome_tagline),
             style = poppins(13).copy(lineHeight = 19.sp),
             color = PaleGreen,
             textAlign = TextAlign.Center,
@@ -137,5 +135,5 @@ private fun Slat(x: Dp) {
 @Preview(widthDp = 390, heightDp = 844)
 @Composable
 private fun WelcomeScreenPreview() {
-    TrashOClockTheme { WelcomeScreen(onSignUp = {}) }
+    TrashOClockTheme { WelcomeScreen(onSignUp = {}, onLogin = {}) }
 }

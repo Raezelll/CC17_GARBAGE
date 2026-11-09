@@ -2,7 +2,9 @@ package com.example.trashoclock.ui.home
 
 import java.time.DayOfWeek
 import java.time.LocalDate
+import java.time.LocalTime
 import java.time.format.DateTimeFormatter
+import java.time.format.DateTimeFormatterBuilder
 import java.time.format.TextStyle
 import java.util.Locale
 
@@ -13,33 +15,73 @@ fun weekOf(date: LocalDate): List<LocalDate> {
     return (0L..6L).map { sunday.plusDays(it) }
 }
 
-/** "Sun", "Mon", … */
-fun shortDayName(date: LocalDate): String = date.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.US)
+// Day and month names come from [locale], so they follow the app language
+// ("Mon" / "Lun"); tests use the English default.
 
-private val FullDateFormat = DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.US)
+/** "Sun", "Mon", … */
+fun shortDayName(date: LocalDate, locale: Locale = Locale.US): String = date.dayOfWeek.getDisplayName(TextStyle.SHORT, locale)
+
+/** "Monday", … */
+fun dayName(day: DayOfWeek, locale: Locale = Locale.US): String = day.getDisplayName(TextStyle.FULL, locale)
 
 /** "Oct 14, 2026" */
-fun fullDate(date: LocalDate): String = date.format(FullDateFormat)
-
-/** The big title above the week: "Today" for today, otherwise the weekday, e.g. "Friday". */
-fun dayTitle(date: LocalDate, today: LocalDate): String =
-    if (date == today) "Today" else date.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.US)
-
-/** The hour rows shown in the schedule card. */
-val ScheduleHours = listOf("8:00 AM", "9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM")
-
-/** A pick-up at row [hourIndex] of [ScheduleHours]. */
-data class PickUp(val hourIndex: Int, val place: String)
+fun fullDate(date: LocalDate, locale: Locale = Locale.US): String =
+    date.format(DateTimeFormatter.ofPattern("MMM d, yyyy", locale))
 
 /**
- * Sample pick-ups by weekday, so every week has the same pattern. Monday matches the
- * Figma design; Sunday, Tuesday and Friday have none.
+ * One document from the Firestore "Schedules" collection: the weekdays and time
+ * the truck comes to a barangay. [timeLabel] is the Time field as typed in Firestore
+ * ("11:30 AM"); [time] is that parsed, or null if it isn't in "h:mm AM/PM" form.
  */
-private val SamplePickUps: Map<DayOfWeek, List<PickUp>> = mapOf(
-    DayOfWeek.MONDAY to listOf(PickUp(0, "45 Rd. Cornelia St."), PickUp(5, "45 Rd. Ronan St.")),
-    DayOfWeek.WEDNESDAY to listOf(PickUp(1, "12 Mabini St."), PickUp(4, "7 Rizal Ave.")),
-    DayOfWeek.THURSDAY to listOf(PickUp(2, "45 Rd. Cornelia St.")),
-    DayOfWeek.SATURDAY to listOf(PickUp(0, "3 Luna St."), PickUp(3, "45 Rd. Ronan St.")),
-)
+data class PickUpSchedule(val days: List<DayOfWeek>, val timeLabel: String) {
+    val time: LocalTime? = parseTime(timeLabel)
 
-fun pickUpsOn(date: LocalDate): List<PickUp> = SamplePickUps[date.dayOfWeek].orEmpty()
+    companion object {
+        /** Builds a schedule from the Firestore fields, skipping day names it doesn't recognize. */
+        fun fromFirestore(days: List<String>, time: String): PickUpSchedule =
+            PickUpSchedule(days.mapNotNull(::parseDay).distinct(), time.trim())
+    }
+}
+
+private fun parseDay(name: String): DayOfWeek? =
+    DayOfWeek.entries.find { it.name.equals(name.trim(), ignoreCase = true) }
+
+private val TimeFormat = DateTimeFormatterBuilder()
+    .parseCaseInsensitive()
+    .appendPattern("h:mm a")
+    .toFormatter(Locale.US)
+
+private fun parseTime(text: String): LocalTime? =
+    try {
+        LocalTime.parse(text.trim(), TimeFormat)
+    } catch (_: Exception) {
+        null
+    }
+
+/**
+ * The next date the truck comes, counting today only while its time hasn't passed yet.
+ * Null if the schedule has no days.
+ */
+fun nextPickUp(schedule: PickUpSchedule, today: LocalDate, now: LocalTime): LocalDate? =
+    (0L..7L).map { today.plusDays(it) }.firstOrNull { date ->
+        date.dayOfWeek in schedule.days &&
+            !(date == today && schedule.time != null && now.isAfter(schedule.time))
+    }
+
+/** "Monday & Thursday", in the order Firestore lists them (Home shows "Every Monday & Thursday"). */
+fun joinedDays(schedule: PickUpSchedule, locale: Locale = Locale.US): String =
+    schedule.days.joinToString(" & ") { dayName(it, locale) }
+
+private val HourFormat = DateTimeFormatter.ofPattern("h:mm a", Locale.US)
+
+/** "8:00 AM" */
+fun hourLabel(hour: LocalTime): String = hour.format(HourFormat)
+
+/**
+ * The seven hour rows shown in the schedule card, with the pick-up hour fourth
+ * (11:30 AM gives 8:00 AM … 2:00 PM, as in the design).
+ */
+fun scheduleHours(pickUpTime: LocalTime?): List<LocalTime> {
+    val first = ((pickUpTime?.hour ?: 11) - 3).coerceIn(0, 17)
+    return (0..6).map { LocalTime.of(first + it, 0) }
+}

@@ -1,5 +1,6 @@
 package com.example.trashoclock.ui.home
 
+import com.example.trashoclock.data.UiText
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -19,14 +20,14 @@ data class Announcement(
 sealed interface AnnouncementUiState {
     data object Loading : AnnouncementUiState
     data class Loaded(val announcements: List<Announcement>) : AnnouncementUiState
-    data class Error(val message: String) : AnnouncementUiState
+    data class Error(val message: UiText) : AnnouncementUiState
 }
 
 /**
  * e.g. "Nov 7, 2026". Always in Philippine time, so the day matches what Firebase shows
  * even if the phone is set to another time zone (emulators default to UTC).
  */
-fun formatAnnouncementDate(date: Date): String =
-    SimpleDateFormat("MMM d, yyyy", Locale.US)
+fun formatAnnouncementDate(date: Date, locale: Locale = Locale.US): String =
+    SimpleDateFormat("MMM d, yyyy", locale)
         .apply { timeZone = TimeZone.getTimeZone("Asia/Manila") }
         .format(date)

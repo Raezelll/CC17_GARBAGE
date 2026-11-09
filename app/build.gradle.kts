@@ -40,10 +40,15 @@ android {
 }
 
 dependencies {
+    implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
     implementation(libs.coil.compose)
     // Coil 3 needs this to download images from the internet
     implementation(libs.coil.network.okhttp)
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.work.runtime.ktx)
+    // AppCompat is only used for per-app language switching (setApplicationLocales)
+    implementation(libs.androidx.appcompat)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)

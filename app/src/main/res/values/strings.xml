@@ -246,4 +246,40 @@
     <string name="language_cebuano">Cebuano</string>
     <string name="language_ilocano">Ilocano</string>
     <string name="language_kapampangan">Kapampangan</string>
+
+    <!-- Track Truck -->
+    <string name="track_live">Live</string>
+    <string name="track_offline_chip">Offline</string>
+    <!-- The big ETA, e.g. "5 mins" -->
+    <plurals name="track_minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d mins</item>
+    </plurals>
+    <!-- Shown next to the ETA, e.g. "(800 m)" -->
+    <string name="track_distance_m">(%1$d m)</string>
+    <string name="track_distance_km">(%1$s km)</string>
+    <string name="track_arriving_now">Arriving now</string>
+    <string name="track_on_the_way">The garbage truck is on its way to the nearest collection point.</string>
+    <string name="track_next_stop">Next stop: %1$s</string>
+    <string name="track_offline_title">Truck offline</string>
+    <string name="track_offline_message">The garbage truck isn\'t on its route right now. Check your schedule on Home for the next collection.</string>
+    <string name="track_last_seen">Last seen: %1$s</string>
+    <string name="track_loading">Looking for your truck…</string>
+    <string name="track_no_truck_title">No truck yet</string>
+    <string name="track_no_truck">No garbage truck has been set up for your barangay yet.</string>
+    <string name="track_no_barangay">Your profile has no barangay, so there\'s no truck to track. Add one in Settings → Profile → Edit Profile.</string>
+    <string name="track_no_points">No collection points for your barangay yet.</string>
+    <string name="track_no_internet">No internet connection. The map and truck location can\'t update.</string>
+    <string name="track_error_title">Something went wrong</string>
+    <string name="track_error_truck">Couldn\'t load the truck: %1$s</string>
+    <string name="track_error_points">Couldn\'t load collection points: %1$s</string>
+    <string name="track_recenter">Re-center on truck</string>
+    <string name="track_truck_marker">Garbage truck</string>
+    <string name="driver_mode">Driver Mode</string>
+    <string name="driver_mode_on">Sharing this phone\'s location as the truck</string>
+    <string name="driver_mode_off">Turn on to share your location as the truck</string>
+    <string name="driver_permission_needed">Driver Mode needs location access. Allow it when your phone asks, or in your phone\'s Settings → Apps → Trash O\' Clock → Permissions.</string>
+    <string name="driver_error_location">Couldn\'t start GPS: %1$s</string>
+    <string name="driver_error_write">Couldn\'t send the truck\'s location: %1$s</string>
+    <string name="driver_error_no_truck">Your barangay has no truck in Firestore yet, so Driver Mode turned off.</string>
 </resources>

@@ -1,0 +1,279 @@
+<resources>
+    <!-- Tagalog. Keys match values/strings.xml; anything missing here falls back to English. -->
+    <string name="app_name">Trash O\' Clock</string>
+    <string name="app_name_caps">TRASH O’ CLOCK</string>
+    <string name="coming_soon">Malapit na</string>
+    <string name="close">Isara</string>
+    <string name="done">Tapos na</string>
+    <string name="today">Ngayon</string>
+    <string name="tomorrow">Bukas</string>
+
+    <!-- Welcome / Sign Up / Login -->
+    <string name="welcome_to">Maligayang pagdating sa</string>
+    <string name="welcome_tagline">Bin there, done that.\nHuwag nang hayaang tumambak ang basura at huwag nang malampasan ng trak, kasama ang iyong katuwang sa pangongolekta ng basura!</string>
+    <string name="sign_up">MAG-SIGN UP</string>
+    <string name="have_account">May account ka na ba?</string>
+    <string name="login_link">Mag-login</string>
+    <string name="login_title">MAG-LOGIN</string>
+    <string name="no_account">Wala ka pang account?</string>
+    <string name="sign_up_link">Mag-sign up</string>
+    <string name="remember_me">Tandaan ako?</string>
+    <string name="password_hint">Gumamit ng hindi bababa sa 8 karakter, isang malaking titik, isang maliit na titik at isang espesyal na karakter (hal. *)</string>
+    <string name="password_rule_length">Hindi bababa sa 8 karakter</string>
+    <string name="password_rule_upper">Isang malaking titik</string>
+    <string name="password_rule_lower">Isang maliit na titik</string>
+    <string name="password_rule_special">Isang espesyal na karakter (hal. *)</string>
+    <string name="password_show">Ipakita ang password</string>
+    <string name="password_hide">Itago ang password</string>
+    <string name="barangay_loading">Nilo-load ang mga barangay…</string>
+    <string name="barangay_select">Piliin ang iyong barangay</string>
+    <string name="barangay_none">Walang available na barangay</string>
+
+    <!-- Home -->
+    <string name="loading_address">Nilo-load ang address…</string>
+    <string name="trash_dropped_off">Naitapon na ang basura</string>
+    <string name="drop_off_today">Itapon na ang basura ngayon!</string>
+    <string name="section_announcement">ANUNSYO</string>
+    <string name="section_schedule">ISKEDYUL</string>
+    <string name="no_announcements">Wala pang anunsyo</string>
+    <string name="view_more">Tingnan pa</string>
+    <string name="posted_by">Ipinost ni %1$s</string>
+    <string name="loading_schedule">Nilo-load ang iskedyul…</string>
+    <string name="no_schedule_barangay">Wala pang iskedyul ng pangongolekta para sa iyong barangay</string>
+    <string name="no_pickups">Walang nakatakdang pangongolekta</string>
+    <string name="next_pickup">Susunod na koleksyon: %1$s, %2$s</string>
+    <string name="next_pickup_day">Susunod na koleksyon: %1$s</string>
+    <string name="every_days">Tuwing %1$s</string>
+    <string name="pickup_at">Koleksyon sa %1$s</string>
+    <string name="pickup">Koleksyon</string>
+
+    <!-- Bottom bar and Public Chat -->
+    <string name="nav_home">Home</string>
+    <string name="public_chat">Pampublikong Chat</string>
+    <string name="track_truck">Subaybayan ang Trak</string>
+    <string name="back_to_home">Bumalik sa Home</string>
+    <string name="chat_empty">Wala pang mensahe. Simulan ang usapan!</string>
+    <string name="chat_hint">Aa</string>
+    <string name="chat_you">%1$s · Ikaw</string>
+    <string name="send">Ipadala</string>
+
+    <!-- Common -->
+    <string name="back">Bumalik</string>
+    <string name="cancel">Kanselahin</string>
+    <string name="loading">Nilo-load…</string>
+
+    <!-- Form fields -->
+    <string name="field_full_name">Buong Pangalan</string>
+    <string name="field_phone">Numero ng Telepono</string>
+    <string name="field_password">Password</string>
+    <string name="field_street">Numero ng Bahay / Kalye</string>
+    <string name="field_street_hint">Numero ng Bahay, Kalye / Purok</string>
+    <string name="field_barangay">Barangay</string>
+    <string name="field_confirm_password">Kumpirmahin ang Password</string>
+
+    <!-- Errors -->
+    <string name="error_full_name_required">Kailangan ang buong pangalan</string>
+    <string name="error_street_required">Kailangan ang Numero ng Bahay / Kalye</string>
+    <string name="error_barangay_required">Pakipili ang iyong barangay</string>
+    <string name="error_passwords_mismatch">Hindi magkatugma ang mga password</string>
+    <string name="error_not_logged_in">Hindi ka naka-login. Mag-login muli.</string>
+    <string name="error_load_profile">Hindi ma-load ang iyong profile: %1$s</string>
+    <string name="error_profile_missing">Hindi nahanap ang iyong profile.</string>
+    <string name="error_load_barangays">Hindi ma-load ang mga barangay (%1$s). I-tap para subukang muli.</string>
+    <string name="error_save_profile">Hindi ma-save ang iyong profile: %1$s</string>
+    <string name="error_change_password">Hindi mapalitan ang iyong password: %1$s</string>
+    <string name="error_delete_account">Hindi ma-delete ang iyong account: %1$s</string>
+    <string name="error_wrong_password">Mali ang password.</string>
+    <string name="error_reauthenticate">Hindi makumpirma ang iyong password: %1$s</string>
+    <string name="error_network">Walang koneksyon sa internet: %1$s</string>
+    <string name="error_feedback">Hindi maipadala ang iyong feedback: %1$s</string>
+    <string name="error_no_app">Walang app sa teleponong ito na kayang gawin iyan: %1$s</string>
+    <string name="error_no_schedule">Wala pang araw ng koleksyon ang iyong barangay, kaya wala pang ipapaalala.</string>
+    <string name="error_schedule_reminders">Hindi maitakda ang mga paalala: %1$s</string>
+    <string name="error_full_name_enter">Pakilagay ang iyong buong pangalan.</string>
+    <string name="error_phone_invalid">Pakilagay ang tamang mobile number.</string>
+    <string name="error_street_enter">Pakilagay ang numero ng bahay at kalye.</string>
+    <string name="error_barangay_select">Pakipili ang iyong barangay.</string>
+    <string name="error_phone_taken">May account na ang numerong ito.</string>
+    <string name="error_weak_password">Masyadong mahina ang password na iyan: %1$s</string>
+    <string name="error_sign_up_failed">Hindi nakapag-sign up: %1$s</string>
+    <string name="error_wrong_credentials">Mali ang numero ng telepono o password.</string>
+    <string name="error_login_failed">Hindi nakapag-login: %1$s</string>
+    <string name="error_load_address">Hindi ma-load ang iyong address: %1$s</string>
+    <string name="error_load_announcements">Hindi ma-load ang mga anunsyo: %1$s</string>
+    <string name="error_load_schedule">Hindi ma-load ang iskedyul: %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Mga Setting</string>
+    <string name="settings_section_account">Account</string>
+    <string name="settings_section_preferences">Mga Kagustuhan</string>
+    <string name="settings_section_more">Iba pa</string>
+    <string name="settings_profile">Profile</string>
+    <string name="settings_profile_subtitle">Tingnan at i-edit ang iyong profile</string>
+    <string name="settings_notification">Notipikasyon</string>
+    <string name="settings_notification_subtitle">Paalalahanan ako sa gabi bago ang koleksyon</string>
+    <string name="settings_dark_mode">Dark Mode</string>
+    <string name="settings_language">Wika</string>
+    <string name="settings_share">Ibahagi</string>
+    <string name="settings_terms">Mga Tuntunin at Kundisyon</string>
+    <string name="settings_contact">Makipag-ugnayan</string>
+    <string name="settings_feedback">Feedback</string>
+    <string name="settings_help">Tulong at Suporta</string>
+    <string name="settings_log_out">Mag-log Out</string>
+
+    <string name="notifications_on">Naka-on na ang mga paalala sa koleksyon.</string>
+    <string name="notifications_denied">Naka-block ang mga notipikasyon, kaya mananatiling naka-off ang mga paalala. Maaari mo itong payagan sa Settings → Apps → Trash O\' Clock ng iyong telepono.</string>
+    <string name="notification_channel_name">Mga paalala sa koleksyon</string>
+    <string name="notification_channel_description">Paalala sa gabi bago ang pangongolekta ng basura</string>
+    <string name="reminder_text">May koleksyon ng basura bukas nang %1$s. Ihanda na ang iyong basura!</string>
+    <string name="reminder_text_no_time">May koleksyon ng basura bukas. Ihanda na ang iyong basura!</string>
+
+    <string name="log_out_title">Naku! Aalis ka na...</string>
+    <string name="log_out_message">Sigurado ka ba?</string>
+
+    <string name="share_chooser_title">Ibahagi ang Trash O\' Clock</string>
+    <string name="share_text">Huwag nang malampasan ng trak ng basura! Subukan ang Trash O\' Clock, ang iyong katuwang sa pangongolekta ng basura. %1$s</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_full_name">Buong Pangalan</string>
+    <string name="profile_phone">Numero ng Telepono</string>
+    <string name="profile_password">Password</string>
+    <string name="profile_address">Address</string>
+    <string name="profile_edit">I-edit ang Profile</string>
+    <string name="profile_delete_account">I-delete ang account</string>
+    <string name="delete_title">I-delete ang iyong account?</string>
+    <string name="delete_message">Permanente nitong buburahin ang iyong profile, address at mga naka-save na setting. Hindi na ito maibabalik.</string>
+    <string name="delete_confirm">I-delete</string>
+    <string name="delete_password_title">Ilagay ang iyong password</string>
+    <string name="delete_password_message">Para sa iyong seguridad, kumpirmahin ang iyong password upang i-delete ang iyong account.</string>
+    <string name="delete_done">Na-delete na ang iyong account.</string>
+
+    <!-- Edit Profile -->
+    <string name="edit_profile_title">I-edit ang Profile</string>
+    <string name="edit_profile_phone_note">Ang iyong numero ng telepono ang iyong login ID, kaya hindi ito mapapalitan.</string>
+    <string name="edit_profile_change">Palitan</string>
+    <string name="edit_profile_save">I-save ang mga Pagbabago</string>
+    <string name="edit_profile_saved">Na-update ang profile.</string>
+    <string name="change_password_title">Palitan ang password</string>
+    <string name="change_password_current">Kasalukuyang Password</string>
+    <string name="change_password_new">Bagong Password</string>
+    <string name="change_password_repeat">Kumpirmahin ang Bagong Password</string>
+    <string name="change_password_confirm">Palitan</string>
+    <string name="change_password_done">Napalitan na ang password.</string>
+
+    <!-- Terms and Conditions -->
+    <string name="terms_title">Mga Tuntunin at Kundisyon</string>
+    <string name="terms_intro">Huling na-update: Nobyembre 2026. Pakibasa ang mga tuntuning ito bago gamitin ang Trash O\' Clock. Sa paggamit ng app, sumasang-ayon ka sa mga ito.</string>
+    <string name="terms_1_title">1. Tungkol sa app</string>
+    <string name="terms_1_body">Ipinapakita ng Trash O\' Clock ang iskedyul ng pangongolekta ng basura at mga anunsyo para sa iyong barangay, at pinapaalalahanan ka bago ang araw ng koleksyon. Ang mga iskedyul ay mula sa inyong lokal na pamahalaan at maaaring magbago; ang mga anunsyo sa app ang masusunod kaysa sa regular na iskedyul.</string>
+    <string name="terms_2_title">2. Ang iyong numero ng telepono</string>
+    <string name="terms_2_body">Ang iyong mobile number ang iyong login ID. Ginagamit lamang namin ito para i-sign in ka at para makilala ang iyong account. Hindi namin ito ibinibigay sa mga advertiser at hindi namin ito ginagamit sa mga tawag o text para sa marketing.</string>
+    <string name="terms_3_title">3. Ang iyong address</string>
+    <string name="terms_3_body">Ginagamit ang iyong numero ng bahay, kalye at barangay para ipakita ang tamang iskedyul, mga anunsyo at pick-up point para sa inyong lugar. Maaaring makita ng mga kawani ng barangay at munisipyo na namamahala sa koleksyon ang impormasyong ito para magplano ng ruta at tumugon sa mga ulat.</string>
+    <string name="terms_4_title">4. Lokasyon at pagsubaybay sa trak</string>
+    <string name="terms_4_body">Kung gagamitin mo ang Subaybayan ang Trak, maaaring gamitin ng app ang lokasyon ng iyong telepono para ipakita kung gaano kalapit ang trak ng basura. Ginagamit lamang ang lokasyon habang ginagamit mo ang feature na iyon, hindi ito ibinabahagi sa ibang user, at maaari mong i-off ang access sa lokasyon anumang oras sa settings ng iyong telepono.</string>
+    <string name="terms_5_title">5. Pampublikong Chat at feedback</string>
+    <string name="terms_5_body">Maging magalang sa Pampublikong Chat. Huwag mag-post ng personal na impormasyon ng ibang tao, nakakasakit na nilalaman o spam. Ang feedback na ipinadala mo ay nakatago kasama ng iyong account para kami ay makasagot at mapabuti ang serbisyo.</string>
+    <string name="terms_6_title">6. Pagbura ng iyong data</string>
+    <string name="terms_6_body">Maaari mong i-delete ang iyong account anumang oras sa Mga Setting → Profile → I-delete ang account. Permanente nitong buburahin ang iyong profile, numero ng telepono at address sa aming mga server. Ang feedback na ipinadala mo ay maaaring itago nang walang pangalan para sa estadistika ng serbisyo.</string>
+    <string name="terms_7_title">7. Mga pagbabago sa mga tuntuning ito</string>
+    <string name="terms_7_body">Maaari naming i-update ang mga tuntuning ito kapag nagbago ang app. Ipapaalam namin ito sa app, at ang patuloy na paggamit nito ay nangangahulugang tinatanggap mo ang mga bagong tuntunin. May tanong? Makipag-ugnayan sa amin sa Mga Setting → Makipag-ugnayan.</string>
+    <string name="terms_checkbox">Tinatanggap ko at sumasang-ayon ako sa Mga Tuntunin at Kundisyon.</string>
+    <string name="terms_continue">Magpatuloy</string>
+    <string name="terms_saved">Salamat sa pagtanggap sa Mga Tuntunin at Kundisyon.</string>
+
+    <!-- Contact -->
+    <string name="contact_title">Makipag-ugnayan</string>
+    <string name="contact_intro">May tanong tungkol sa iyong iskedyul o sa app? Makipag-ugnayan sa amin dito.</string>
+    <string name="contact_email">Email</string>
+    <string name="contact_email_subject">Suporta sa Trash O\' Clock</string>
+    <string name="contact_phone">Telepono</string>
+    <string name="contact_office_name">Municipal Environment Office</string>
+    <string name="contact_office_hours">Lunes–Biyernes, 8:00 AM – 5:00 PM</string>
+    <string name="contact_send_message">Magpadala ng mensahe</string>
+
+    <!-- Feedback -->
+    <string name="feedback_title">Feedback</string>
+    <string name="feedback_question">Gusto mo ba ang aming app?</string>
+    <string name="feedback_tap_face">I-tap ang isang mukha para mag-rate</string>
+    <string name="feedback_rating_1">Napakasama</string>
+    <string name="feedback_rating_2">Masama</string>
+    <string name="feedback_rating_3">Ayos lang</string>
+    <string name="feedback_rating_4">Maganda</string>
+    <string name="feedback_rating_5">Gustong-gusto ko!</string>
+    <string name="feedback_comment_label">Magkuwento pa (opsyonal)</string>
+    <string name="feedback_comment_hint">Ano ang maaari naming pagbutihin?</string>
+    <string name="feedback_submit">Ipasa</string>
+    <string name="feedback_thanks">Salamat!</string>
+
+    <!-- Help and Support -->
+    <string name="help_title">Tulong at Suporta</string>
+    <string name="help_heading">Paano ka namin matutulungan?</string>
+    <string name="help_search_hint">Maghanap ng tulong</string>
+    <string name="help_no_results">Walang tanong na tumutugma sa iyong hinahanap.</string>
+    <string name="faq_general">Pangkalahatan</string>
+    <string name="faq_account">Account</string>
+    <string name="faq_services">Mga Serbisyo</string>
+    <string name="faq_schedule_q">Paano itinatakda ang aking iskedyul?</string>
+    <string name="faq_schedule_a">Nakabatay ang iyong iskedyul sa barangay na pinili mo noong nag-sign up ka. Bawat barangay ay may sariling araw at oras ng koleksyon na itinakda ng lokal na pamahalaan. Kung lilipat ka, palitan ang iyong barangay sa Mga Setting → Profile → I-edit ang Profile, at ipapakita ng Home ang bagong iskedyul.</string>
+    <string name="faq_track_q">Paano ko masusubaybayan ang lokasyon ng trak ng basura?</string>
+    <string name="faq_track_a">I-tap ang Subaybayan ang Trak sa gitna ng ibabang bar sa Home. Malapit nang dumating ang live na pagsubaybay: kapag handa na, ipapakita nito kung nasaan ang trak at gaano ito kalapit sa iyong pick-up point.</string>
+    <string name="faq_missed_q">Paano kung nalampasan ng trak ang aming kalye?</string>
+    <string name="faq_missed_a">Tingnan muna ang mga anunsyo sa Home kung may pagkaantala. Kung wala, makipag-ugnayan sa Municipal Environment Office sa Mga Setting → Makipag-ugnayan.</string>
+    <string name="faq_reset_password_q">Paano ko mare-reset ang aking password?</string>
+    <string name="faq_reset_password_a">Kung alam mo ang kasalukuyan mong password, pumunta sa Mga Setting → Profile → I-edit ang Profile at i-tap ang Palitan sa tabi ng Password. Dahil numero ng telepono ang gamit mo sa pag-login, walang email para sa pag-reset. Kung nakalimutan mo ang password, makipag-ugnayan sa amin sa Mga Setting → Makipag-ugnayan at tutulungan ka naming makapasok muli.</string>
+    <string name="faq_update_info_q">Paano ko maa-update ang aking personal na impormasyon?</string>
+    <string name="faq_update_info_a">Pumunta sa Mga Setting → Profile → I-edit ang Profile. Maaari mong palitan ang iyong buong pangalan, numero ng bahay at kalye, at barangay, saka i-tap ang I-save ang mga Pagbabago. Ang numero ng telepono ang iyong login ID, kaya hindi ito mapapalitan.</string>
+    <string name="faq_delete_q">Paano ko ide-delete ang aking account?</string>
+    <string name="faq_delete_a">Pumunta sa Mga Setting → Profile → I-delete ang account at kumpirmahin gamit ang iyong password. Permanente nitong buburahin ang iyong profile at address.</string>
+    <string name="faq_notifications_q">Paano pamahalaan ang aking mga notipikasyon?</string>
+    <string name="faq_notifications_a">Pumunta sa Mga Setting at i-on o i-off ang Notipikasyon. Kapag naka-on, makakatanggap ka ng paalala nang 7:00 PM sa gabi bago ang bawat araw ng koleksyon sa iyong barangay. Sa Android 13 pataas, payagan ang mga notipikasyon kapag nagtanong ang iyong telepono.</string>
+    <string name="faq_language_q">Paano ko papalitan ang wika ng app?</string>
+    <string name="faq_language_a">Pumunta sa Mga Setting → Wika at piliin ang English o Tagalog. Agad na magpapalit ang app.</string>
+    <string name="faq_feedback_q">Paano ako magpapadala ng feedback?</string>
+    <string name="faq_feedback_a">Pumunta sa Mga Setting → Feedback (o Makipag-ugnayan → Magpadala ng mensahe), pumili ng mukha, magdagdag ng komento kung gusto mo, at i-tap ang Ipasa.</string>
+
+    <!-- Language -->
+    <string name="language_title">Wika</string>
+    <string name="language_intro">Piliin ang wika ng app. Marami pang wika ang darating.</string>
+    <string name="language_english">English</string>
+    <string name="language_tagalog">Tagalog</string>
+    <string name="language_cebuano">Cebuano</string>
+    <string name="language_ilocano">Ilocano</string>
+    <string name="language_kapampangan">Kapampangan</string>
+
+    <!-- Track Truck -->
+    <string name="track_live">Live</string>
+    <string name="track_offline_chip">Offline</string>
+    <plurals name="track_minutes">
+        <item quantity="one">%d minuto</item>
+        <item quantity="other">%d minuto</item>
+    </plurals>
+    <string name="track_distance_m">(%1$d m)</string>
+    <string name="track_distance_km">(%1$s km)</string>
+    <string name="track_arriving_now">Paparating na</string>
+    <string name="track_on_the_way">Papunta na ang trak ng basura sa pinakamalapit na collection point.</string>
+    <string name="track_next_stop">Susunod na hinto: %1$s</string>
+    <string name="track_offline_title">Offline ang trak</string>
+    <string name="track_offline_message">Wala pa sa ruta nito ang trak ng basura ngayon. Tingnan ang iyong iskedyul sa Home para sa susunod na koleksyon.</string>
+    <string name="track_last_seen">Huling nakita: %1$s</string>
+    <string name="track_loading">Hinahanap ang iyong trak…</string>
+    <string name="track_no_truck_title">Wala pang trak</string>
+    <string name="track_no_truck">Wala pang trak ng basura na naka-set up para sa iyong barangay.</string>
+    <string name="track_no_barangay">Walang barangay sa iyong profile, kaya walang trak na masusubaybayan. Magdagdag nito sa Mga Setting → Profile → I-edit ang Profile.</string>
+    <string name="track_no_points">Wala pang collection point para sa iyong barangay.</string>
+    <string name="track_no_internet">Walang koneksyon sa internet. Hindi maa-update ang mapa at lokasyon ng trak.</string>
+    <string name="track_error_title">May nangyaring mali</string>
+    <string name="track_error_truck">Hindi ma-load ang trak: %1$s</string>
+    <string name="track_error_points">Hindi ma-load ang mga collection point: %1$s</string>
+    <string name="track_recenter">Igitna sa trak</string>
+    <string name="track_truck_marker">Trak ng basura</string>
+    <string name="driver_mode">Driver Mode</string>
+    <string name="driver_mode_on">Ibinabahagi ang lokasyon ng teleponong ito bilang trak</string>
+    <string name="driver_mode_off">I-on para ibahagi ang iyong lokasyon bilang trak</string>
+    <string name="driver_permission_needed">Kailangan ng Driver Mode ang access sa lokasyon. Payagan ito kapag nagtanong ang iyong telepono, o sa Settings ng telepono → Apps → Trash O\' Clock → Permissions.</string>
+    <string name="driver_error_location">Hindi masimulan ang GPS: %1$s</string>
+    <string name="driver_error_write">Hindi maipadala ang lokasyon ng trak: %1$s</string>
+    <string name="driver_error_no_truck">Wala pang trak ang iyong barangay sa Firestore, kaya na-off ang Driver Mode.</string>
+</resources>

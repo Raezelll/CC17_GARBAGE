@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -163,8 +164,9 @@ internal fun HomeContent(
     }
 }
 
+/** The green address header with the Settings gear; Track Truck shows the same one. */
 @Composable
-private fun Header(address: UserAddress?, error: UiText?, onSettings: () -> Unit) {
+internal fun Header(address: UserAddress?, error: UiText?, onSettings: () -> Unit) {
     Box(
         Modifier
             .fillMaxWidth()
@@ -191,62 +193,95 @@ private fun Header(address: UserAddress?, error: UiText?, onSettings: () -> Unit
     }
 }
 
-/** 08 "Drop off your trash today!" / 08b "Trash dropped off". */
+private val ReminderCardMinHeight = 96.dp
+private val TrashBagSize = 98.dp
+
+/** How far the bag photo hangs past the card's right edge. */
+private val TrashBagOverhang = 15.dp
+
+/** End padding that keeps the card's text clear of the bag photo: the part of it inside the card, plus a gap. */
+private val TrashBagClearance = TrashBagSize - TrashBagOverhang + 8.dp
+
+/**
+ * 08 "Drop off your trash today!" / 08b "Trash dropped off".
+ * The card is 96dp at normal font size and grows when the text wraps, so large
+ * font or display-size settings never push text under the bag photo.
+ */
 @Composable
 private fun ReminderCard(droppedOff: Boolean, onDone: () -> Unit) {
     Box(
         Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
-            .height(96.dp)
     ) {
-        Box(
-            Modifier
-                .fillMaxSize()
-                .card(radius = 22.dp, shadowBlur = 7.dp)
-        ) {
-            if (droppedOff) {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(14.dp),
-                    modifier = Modifier.padding(start = 17.dp, top = 31.dp)
-                ) {
-                    Text(stringResource(R.string.trash_dropped_off), style = poppins(22, FontWeight.Bold), color = Ink)
-                    Image(painterResource(R.drawable.ic_check_circle), contentDescription = null)
-                }
-            } else {
+        if (droppedOff) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = ReminderCardMinHeight)
+                    .card(radius = 22.dp, shadowBlur = 7.dp)
+                    .padding(start = 17.dp, end = TrashBagClearance, top = 12.dp, bottom = 12.dp)
+            ) {
+                Text(
+                    stringResource(R.string.trash_dropped_off),
+                    style = poppins(22, FontWeight.Bold),
+                    color = Ink,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false)
+                )
+                Image(painterResource(R.drawable.ic_check_circle), contentDescription = null)
+            }
+        } else {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = ReminderCardMinHeight)
+                    .card(radius = 22.dp, shadowBlur = 7.dp)
+                    .padding(top = 21.dp, bottom = 18.dp)
+            ) {
                 Text(
                     stringResource(R.string.drop_off_today),
                     style = poppins(21, FontWeight.Bold).copy(lineHeight = 25.sp),
                     color = Ink,
-                    maxLines = 1,
-                    softWrap = false,
-                    modifier = Modifier.padding(start = 14.dp, top = 21.dp)
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 14.dp, end = TrashBagClearance)
                 )
+                Spacer(Modifier.height(4.dp))
+                // Centered on the whole card as designed; min size so large fonts grow it instead of clipping
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
-                        .align(Alignment.TopCenter)
-                        .offset(y = 50.dp)
-                        .size(width = 84.dp, height = 28.dp)
+                        .heightIn(min = 28.dp)
+                        .widthIn(min = 84.dp)
                         .clip(RoundedCornerShape(14.dp))
                         .background(Green)
                         .clickable(onClick = onDone)
+                        .padding(horizontal = 12.dp)
                 ) {
                     Text(stringResource(R.string.done), style = poppins(13, FontWeight.Medium), color = Color.White)
                 }
             }
         }
-        // The bag photo hangs 15dp past the card's right edge
-        Image(
-            painter = painterResource(R.drawable.img_trash_bag),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .offset(x = 15.dp, y = if (droppedOff) 0.dp else (-1).dp)
-                .size(98.dp)
-                .clip(RoundedCornerShape(44.dp))
-        )
+        // Sized to the card (98x96 at normal font size), drawn over its top-right corner
+        Box(Modifier.matchParentSize()) {
+            Image(
+                painter = painterResource(R.drawable.img_trash_bag),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .offset(x = TrashBagOverhang, y = if (droppedOff) 0.dp else (-1).dp)
+                    .size(TrashBagSize)
+                    .clip(RoundedCornerShape(44.dp))
+            )
+        }
     }
 }
 
@@ -264,7 +299,7 @@ private fun SectionTitle(
     Box(
         Modifier
             .fillMaxWidth()
-            .height(42.dp)
+            .heightIn(min = 42.dp)
     ) {
         Image(
             painter = painterResource(icon),
@@ -274,7 +309,7 @@ private fun SectionTitle(
                 .size(iconSize)
                 .rotate(iconRotation)
         )
-        Text(title, style = poppins(18, FontWeight.Bold), color = Ink, modifier = Modifier.offset(titleStart, titleTop))
+        Text(title, style = poppins(18, FontWeight.Bold), color = Ink, modifier = Modifier.padding(start = titleStart, top = titleTop, end = 16.dp))
     }
 }
 
@@ -623,6 +658,8 @@ private fun AnnouncementPopup(announcement: Announcement, onDismiss: () -> Unit,
 
 // The preview can't reach Firestore, so it shows sample data
 @Preview(widthDp = 390, heightDp = 844)
+// Android's largest font size on a narrow, zoomed-in screen, like Samsung's large screen zoom
+@Preview(name = "Largest font", widthDp = 320, heightDp = 844, fontScale = 2f)
 @Composable
 private fun HomeScreenPreview() {
     val sample = Announcement(

@@ -49,6 +49,10 @@ dependencies {
     implementation(libs.androidx.work.runtime.ktx)
     // AppCompat is only used for per-app language switching (setApplicationLocales)
     implementation(libs.androidx.appcompat)
+    // OpenStreetMap map for Track Truck (no API key needed)
+    implementation(libs.osmdroid.android)
+    // The driver phone's GPS for Driver Mode
+    implementation(libs.play.services.location)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)

@@ -87,6 +87,19 @@ class TruckTrackingTest {
     }
 
     @Test
+    fun farAwayTruckIsOutsideTheServiceArea() {
+        // 0.18° of latitude ≈ 20 km: just inside vs. just past the limit from the nearest stop (C)
+        assertFalse(TruckTracking.isOutsideServiceArea(c.lat + 0.17, c.lng, route))   // ~18.9 km
+        assertTrue(TruckTracking.isOutsideServiceArea(c.lat + 0.19, c.lng, route))    // ~21.1 km
+        // A GPS glitch to the other side of the country
+        assertTrue(TruckTracking.isOutsideServiceArea(7.07, 125.61, route))
+        // On the route is never outside
+        assertFalse(TruckTracking.isOutsideServiceArea(a.lat, a.lng, route))
+        // With no points there's nothing to compare against
+        assertFalse(TruckTracking.isOutsideServiceArea(7.07, 125.61, emptyList()))
+    }
+
+    @Test
     fun lastSeenUsesManilaTime() {
         // 2026-11-29 07:45 UTC is 3:45 PM in Manila (UTC+8)
         val seen = Date.from(Instant.parse("2026-11-29T07:45:00Z"))

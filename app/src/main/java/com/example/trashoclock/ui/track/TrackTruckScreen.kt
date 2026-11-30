@@ -200,8 +200,14 @@ internal fun TrackTruckContent(
     val sheetBottom = (navBarHeight - SheetCorner).coerceAtLeast(0.dp)
 
     val points = (state.points as? PointsState.Loaded)?.points.orEmpty()
-    val online = state.truck as? TruckStatus.Online
-    val truckPosition = remember(online?.lat, online?.lng) { online?.let { GeoPoint(it.lat, it.lng) } }
+    // The live truck's position, whether or not it's inside the service area. The map never
+    // auto-centers on it; only the re-center button moves the view to the truck.
+    val live: Pair<Double, Double>? = when (val t = state.truck) {
+        is TruckStatus.Online -> t.lat to t.lng
+        is TruckStatus.OutsideServiceArea -> t.lat to t.lng
+        else -> null
+    }
+    val truckPosition = remember(live) { live?.let { GeoPoint(it.first, it.second) } }
 
     Box(
         Modifier
@@ -237,7 +243,7 @@ internal fun TrackTruckContent(
             mapNotice(state, isConnected)?.let { Notice(it) }
         }
 
-        if (online != null) {
+        if (truckPosition != null) {
             RecenterButton(
                 onClick = { recenter++ },
                 modifier = Modifier
@@ -362,6 +368,11 @@ private fun StatusSheet(status: TruckStatus, extraBottom: Dp, modifier: Modifier
                 Text(stringResource(R.string.track_loading), style = poppins(14, FontWeight.Medium), color = TextMuted)
             }
             is TruckStatus.Online -> OnlineContent(status.eta)
+            is TruckStatus.OutsideServiceArea -> {
+                StatusChip(live = true)
+                SheetTitle(stringResource(R.string.track_outside_area_title))
+                SheetBody(stringResource(R.string.track_outside_area_message))
+            }
             is TruckStatus.Offline -> {
                 StatusChip(live = false)
                 SheetTitle(stringResource(R.string.track_offline_title))

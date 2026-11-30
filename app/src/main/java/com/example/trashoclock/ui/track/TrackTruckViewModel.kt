@@ -54,6 +54,8 @@ sealed interface TruckStatus {
     data class Offline(val lastSeen: Date?) : TruckStatus
     /** [eta] is null when the barangay has no collection points. */
     data class Online(val lat: Double, val lng: Double, val eta: Eta?) : TruckStatus
+    /** Live, but too far from every collection point to trust (see [TruckTracking.SERVICE_AREA_LIMIT_METERS]). */
+    data class OutsideServiceArea(val lat: Double, val lng: Double) : TruckStatus
     data class Error(val message: UiText) : TruckStatus
 }
 
@@ -231,7 +233,10 @@ class TrackTruckViewModel(application: Application) : AndroidViewModel(applicati
             truck == null -> TruckStatus.NoTruck
             TruckTracking.isOnline(truck, System.currentTimeMillis()) -> {
                 val t = truck!!
-                TruckStatus.Online(t.lat!!, t.lng!!, TruckTracking.eta(t, points))
+                val lat = t.lat!!
+                val lng = t.lng!!
+                if (TruckTracking.isOutsideServiceArea(lat, lng, points)) TruckStatus.OutsideServiceArea(lat, lng)
+                else TruckStatus.Online(lat, lng, TruckTracking.eta(t, points))
             }
             else -> TruckStatus.Offline(truck!!.updatedAt)
         }

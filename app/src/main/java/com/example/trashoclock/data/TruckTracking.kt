@@ -51,6 +51,12 @@ object TruckTracking {
     /** Closer than this to the next stop shows "Arriving now". */
     const val ARRIVING_NOW_METERS = 50.0
 
+    /**
+     * A live truck farther than this from every collection point in the barangay is treated
+     * as outside the service area (most likely a GPS error), so no ETA is shown.
+     */
+    const val SERVICE_AREA_LIMIT_METERS = 20_000.0
+
     /** The Trucks document for a barangay: one truck per barangay. */
     fun truckDocId(barangayId: String) = "truck_$barangayId"
 
@@ -94,6 +100,15 @@ object TruckTracking {
         val following = route[nearestIndex + 1]
         val nearestToFollowing = distanceMeters(nearest.lat, nearest.lng, following.lat, following.lng)
         return if (dist(following) < nearestToFollowing) following else nearest
+    }
+
+    /**
+     * True when the truck is more than [SERVICE_AREA_LIMIT_METERS] from the nearest of [points].
+     * False when there are no points, since there's nothing to measure against.
+     */
+    fun isOutsideServiceArea(truckLat: Double, truckLng: Double, points: List<CollectionPoint>): Boolean {
+        val nearest = points.minOfOrNull { distanceMeters(truckLat, truckLng, it.lat, it.lng) } ?: return false
+        return nearest > SERVICE_AREA_LIMIT_METERS
     }
 
     /** ETA from the truck to its next stop at [TRUCK_SPEED_KMH]; null without a location or points. */

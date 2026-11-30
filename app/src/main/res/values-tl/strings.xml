@@ -255,6 +255,8 @@
     <string name="track_arriving_now">Paparating na</string>
     <string name="track_on_the_way">Papunta na ang trak ng basura sa pinakamalapit na collection point.</string>
     <string name="track_next_stop">Susunod na hinto: %1$s</string>
+    <string name="track_outside_area_title">Nasa labas ng service area ang trak</string>
+    <string name="track_outside_area_message">Masyadong malayo ang lokasyon ng trak sa mga collection point ng iyong barangay. Maaaring mali ang GPS.</string>
     <string name="track_offline_title">Offline ang trak</string>
     <string name="track_offline_message">Wala pa sa ruta nito ang trak ng basura ngayon. Tingnan ang iyong iskedyul sa Home para sa susunod na koleksyon.</string>
     <string name="track_last_seen">Huling nakita: %1$s</string>

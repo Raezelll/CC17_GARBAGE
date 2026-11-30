@@ -10,6 +10,9 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.ui.platform.LocalConfiguration
+import java.util.Locale
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.dropShadow
@@ -21,8 +24,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
+import com.example.trashoclock.R
 import com.example.trashoclock.ui.theme.FieldBorder
 import com.example.trashoclock.ui.theme.ShadowGreen
+import com.example.trashoclock.ui.theme.SurfaceColor
 
 /** A decorative drawable placed at a fixed Figma offset inside its parent Box. */
 @Composable
@@ -49,12 +54,13 @@ fun StatusBarIcons(dark: Boolean) {
  * The design's white card: #E1E9DA border, rounded corners and a soft green-tinted
  * drop shadow (Figma: y-offset [shadowY], blur [shadowBlur], rgba(33,64,26,[shadowAlpha])).
  */
+@Composable
 fun Modifier.card(
     radius: Dp,
     shadowBlur: Dp = 14.dp,
     shadowY: Dp = 4.dp,
     shadowAlpha: Float = 0.1f,
-    color: Color = Color.White,
+    color: Color = SurfaceColor,
 ): Modifier {
     val shape = RoundedCornerShape(radius)
     return this
@@ -63,6 +69,17 @@ fun Modifier.card(
         .border(1.dp, FieldBorder, shape)
 }
 
+/**
+ * The app's language as a Locale, for day and month names. Tagalog uses Java's
+ * "fil" data, since Android lists that language under both codes.
+ */
+@Composable
+@ReadOnlyComposable
+fun appLocale(): Locale {
+    val locale = LocalConfiguration.current.locales[0]
+    return if (locale.language == "tl") Locale.forLanguageTag("fil") else locale
+}
+
 fun showComingSoon(context: Context) {
-    Toast.makeText(context, "Coming soon", Toast.LENGTH_SHORT).show()
+    Toast.makeText(context, context.getString(R.string.coming_soon), Toast.LENGTH_SHORT).show()
 }

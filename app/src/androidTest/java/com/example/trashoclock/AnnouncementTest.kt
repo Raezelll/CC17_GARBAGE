@@ -10,9 +10,11 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.example.trashoclock.data.UiText
 import com.example.trashoclock.ui.home.Announcement
 import com.example.trashoclock.ui.home.AnnouncementUiState
-import com.example.trashoclock.ui.home.HomeScreen
+import com.example.trashoclock.ui.home.HomeContent
+import com.example.trashoclock.ui.home.HomeUiState
 import com.example.trashoclock.ui.theme.TrashOClockTheme
 import org.junit.Rule
 import org.junit.Test
@@ -26,7 +28,7 @@ class AnnouncementTest {
     @get:Rule val rule = createComposeRule()
 
     private fun show(state: AnnouncementUiState) =
-        rule.setContent { TrashOClockTheme { HomeScreen(PaddingValues(), announcements = state) } }
+        rule.setContent { TrashOClockTheme { HomeContent(HomeUiState(announcements = state), PaddingValues()) } }
 
     @Test
     fun cardOpensAndClosesPopup() {
@@ -52,12 +54,12 @@ class AnnouncementTest {
     @Test
     fun emptyListShowsEmptyMessage() {
         show(AnnouncementUiState.Loaded(emptyList()))
-        rule.onNodeWithText("No announcements from your area yet").assertIsDisplayed()
+        rule.onNodeWithText("No announcements yet").assertIsDisplayed()
     }
 
     @Test
     fun errorShowsMessage() {
-        show(AnnouncementUiState.Error("Couldn't load announcements."))
+        show(AnnouncementUiState.Error(UiText.Raw("Couldn't load announcements.")))
         rule.onNodeWithText("Couldn't load announcements.").assertIsDisplayed()
     }
 }

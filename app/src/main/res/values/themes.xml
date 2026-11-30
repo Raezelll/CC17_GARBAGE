@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <style name="Theme.TrashOClock" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- AppCompat parent: MainActivity is an AppCompatActivity (needed for per-app language).
+         Compose draws every screen, so this only sets the window behind it. -->
+    <style name="Theme.TrashOClock" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+    </style>
 </resources>

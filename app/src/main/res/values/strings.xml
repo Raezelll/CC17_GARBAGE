@@ -1,3 +1,287 @@
 <resources>
     <string name="app_name">Trash O\' Clock</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="loading">Loading…</string>
+
+    <string name="app_name_caps">TRASH O’ CLOCK</string>
+    <string name="coming_soon">Coming soon</string>
+    <string name="close">Close</string>
+    <string name="done">Done</string>
+    <string name="today">Today</string>
+    <string name="tomorrow">Tomorrow</string>
+
+    <!-- Welcome / Sign Up / Login -->
+    <string name="welcome_to">Welcome to</string>
+    <string name="welcome_tagline">Bin there, done that.\nNever have piled up garbage and missed truck again with your garbage collection companion!</string>
+    <string name="sign_up">SIGN UP</string>
+    <string name="have_account">Already have an Account?</string>
+    <string name="login_link">Login</string>
+    <string name="login_title">LOGIN</string>
+    <string name="no_account">Don\'t have an Account?</string>
+    <string name="sign_up_link">Sign Up</string>
+    <string name="remember_me">Remember me?</string>
+    <string name="password_hint">Use at least 8 characters, one uppercase, one lowercase and one special character (e.g. *)</string>
+    <string name="password_rule_length">At least 8 characters</string>
+    <string name="password_rule_upper">One uppercase letter</string>
+    <string name="password_rule_lower">One lowercase letter</string>
+    <string name="password_rule_special">One special character (e.g. *)</string>
+    <string name="password_show">Show password</string>
+    <string name="password_hide">Hide password</string>
+    <string name="barangay_loading">Loading barangays…</string>
+    <string name="barangay_select">Select your barangay</string>
+    <string name="barangay_none">No barangays available</string>
+
+    <!-- Home -->
+    <string name="loading_address">Loading address…</string>
+    <string name="trash_dropped_off">Trash dropped off</string>
+    <!-- The double space matches the design's line layout -->
+    <string name="drop_off_today">"Drop off your  trash today!"</string>
+    <string name="section_announcement">ANNOUNCEMENT</string>
+    <string name="section_schedule">SCHEDULE</string>
+    <string name="no_announcements">No announcements yet</string>
+    <string name="view_more">View more</string>
+    <string name="posted_by">Posted by %1$s</string>
+    <string name="loading_schedule">Loading schedule…</string>
+    <string name="no_schedule_barangay">No pickup schedule for your barangay yet</string>
+    <string name="no_pickups">No pick-ups scheduled</string>
+    <!-- e.g. "Next pickup: Tomorrow, 11:30 AM" -->
+    <string name="next_pickup">Next pickup: %1$s, %2$s</string>
+    <string name="next_pickup_day">Next pickup: %1$s</string>
+    <!-- e.g. "Every Monday & Thursday" -->
+    <string name="every_days">Every %1$s</string>
+    <string name="pickup_at">Pick-up at %1$s</string>
+    <string name="pickup">Pick-up</string>
+
+    <!-- Bottom bar and Public Chat -->
+    <string name="nav_home">Home</string>
+    <string name="public_chat">Public Chat</string>
+    <string name="track_truck">Track your Truck</string>
+    <string name="back_to_home">Back to Home</string>
+    <string name="chat_empty">No messages yet. Start the conversation!</string>
+    <string name="chat_hint">Aa</string>
+    <!-- "9:45 am · You" -->
+    <string name="chat_you">%1$s · You</string>
+    <string name="send">Send</string>
+
+    <!-- Form fields -->
+    <string name="field_full_name">Full Name</string>
+    <string name="field_phone">Phone Number</string>
+    <string name="field_password">Password</string>
+    <string name="field_street">House No. / Street</string>
+    <string name="field_street_hint">House No., Street / Purok</string>
+    <string name="field_barangay">Barangay</string>
+    <string name="field_confirm_password">Confirm Password</string>
+
+    <!-- Errors -->
+    <string name="error_full_name_required">Full name is required</string>
+    <string name="error_street_required">House No. / Street is required</string>
+    <string name="error_barangay_required">Please select your barangay</string>
+    <string name="error_passwords_mismatch">Passwords don\'t match</string>
+    <string name="error_not_logged_in">You\'re not logged in. Please log in again.</string>
+    <string name="error_load_profile">Couldn\'t load your profile: %1$s</string>
+    <string name="error_profile_missing">Your profile wasn\'t found.</string>
+    <string name="error_load_barangays">Couldn\'t load barangays (%1$s). Tap to try again.</string>
+    <string name="error_save_profile">Couldn\'t save your profile: %1$s</string>
+    <string name="error_change_password">Couldn\'t change your password: %1$s</string>
+    <string name="error_delete_account">Couldn\'t delete your account: %1$s</string>
+    <string name="error_wrong_password">That password is incorrect.</string>
+    <string name="error_reauthenticate">Couldn\'t confirm your password: %1$s</string>
+    <string name="error_network">No internet connection: %1$s</string>
+    <string name="error_feedback">Couldn\'t send your feedback: %1$s</string>
+    <string name="error_no_app">No app on this phone can do that: %1$s</string>
+    <string name="error_no_schedule">Your barangay has no pickup days yet, so there\'s nothing to remind you about.</string>
+    <string name="error_schedule_reminders">Couldn\'t set up reminders: %1$s</string>
+    <string name="error_full_name_enter">Please enter your full name.</string>
+    <string name="error_phone_invalid">Please enter a valid mobile number.</string>
+    <string name="error_street_enter">Please enter your house no. and street.</string>
+    <string name="error_barangay_select">Please select your barangay.</string>
+    <string name="error_phone_taken">An account with this phone number already exists.</string>
+    <string name="error_weak_password">That password is too weak: %1$s</string>
+    <string name="error_sign_up_failed">Sign up failed: %1$s</string>
+    <string name="error_wrong_credentials">Wrong phone number or password.</string>
+    <string name="error_login_failed">Login failed: %1$s</string>
+    <string name="error_load_address">Couldn\'t load your address: %1$s</string>
+    <string name="error_load_announcements">Couldn\'t load announcements: %1$s</string>
+    <string name="error_load_schedule">Couldn\'t load the schedule: %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_account">Account</string>
+    <string name="settings_section_preferences">Preferences</string>
+    <string name="settings_section_more">More</string>
+    <string name="settings_profile">Profile</string>
+    <string name="settings_profile_subtitle">View and edit your profile</string>
+    <string name="settings_notification">Notification</string>
+    <string name="settings_notification_subtitle">Remind me the evening before pickup</string>
+    <string name="settings_dark_mode">Dark Mode</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_share">Share</string>
+    <string name="settings_terms">Terms and Conditions</string>
+    <string name="settings_contact">Contact</string>
+    <string name="settings_feedback">Feedback</string>
+    <string name="settings_help">Help and Support</string>
+    <string name="settings_log_out">Log Out</string>
+
+    <string name="notifications_on">Pickup reminders are on.</string>
+    <string name="notifications_denied">Notifications are blocked, so reminders stay off. You can allow them in your phone\'s Settings → Apps → Trash O\' Clock.</string>
+    <string name="notification_channel_name">Pickup reminders</string>
+    <string name="notification_channel_description">A reminder the evening before garbage collection</string>
+    <string name="reminder_text">Garbage collection tomorrow at %1$s. Prepare your trash!</string>
+    <string name="reminder_text_no_time">Garbage collection tomorrow. Prepare your trash!</string>
+
+    <string name="log_out_title">Oh no! You\'re leaving...</string>
+    <string name="log_out_message">Are you sure?</string>
+
+    <string name="share_chooser_title">Share Trash O\' Clock</string>
+    <string name="share_text">Never miss the garbage truck again! Try Trash O\' Clock, your garbage collection companion. %1$s</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_full_name">Full Name</string>
+    <string name="profile_phone">Phone Number</string>
+    <string name="profile_password">Password</string>
+    <string name="profile_address">Address</string>
+    <string name="profile_edit">Edit Profile</string>
+    <string name="profile_delete_account">Delete account</string>
+    <string name="delete_title">Delete your account?</string>
+    <string name="delete_message">This permanently removes your profile, address and saved settings. You can\'t undo this.</string>
+    <string name="delete_confirm">Delete</string>
+    <string name="delete_password_title">Enter your password</string>
+    <string name="delete_password_message">For your security, confirm your password to delete your account.</string>
+    <string name="delete_done">Your account has been deleted.</string>
+
+    <!-- Edit Profile -->
+    <string name="edit_profile_title">Edit Profile</string>
+    <string name="edit_profile_phone_note">Your phone number is your login ID, so it can\'t be changed.</string>
+    <string name="edit_profile_change">Change</string>
+    <string name="edit_profile_save">Save Changes</string>
+    <string name="edit_profile_saved">Profile updated.</string>
+    <string name="change_password_title">Change password</string>
+    <string name="change_password_current">Current Password</string>
+    <string name="change_password_new">New Password</string>
+    <string name="change_password_repeat">Confirm New Password</string>
+    <string name="change_password_confirm">Change</string>
+    <string name="change_password_done">Password changed.</string>
+
+    <!-- Terms and Conditions -->
+    <string name="terms_title">Terms and Conditions</string>
+    <string name="terms_intro">Last updated: November 2026. Please read these terms before using Trash O\' Clock. By using the app, you agree to them.</string>
+    <string name="terms_1_title">1. About the app</string>
+    <string name="terms_1_body">Trash O\' Clock shows the garbage collection schedule and announcements for your barangay, and reminds you before pickup days. Schedules come from your local government and may change; announcements in the app take priority over the regular schedule.</string>
+    <string name="terms_2_title">2. Your phone number</string>
+    <string name="terms_2_body">Your mobile number is your login ID. We use it only to sign you in and to identify your account. We don\'t send it to advertisers and we don\'t use it for marketing calls or texts.</string>
+    <string name="terms_3_title">3. Your address</string>
+    <string name="terms_3_body">Your house number, street and barangay are used to show the right schedule, announcements and pick-up point for your area. Barangay and municipal staff who manage collection may see this information to plan routes and respond to reports.</string>
+    <string name="terms_4_title">4. Location and truck tracking</string>
+    <string name="terms_4_body">If you use Track your Truck, the app may use your phone\'s location to show how close the garbage truck is. Location is used only while you\'re using that feature, is never shared with other users, and you can turn off location access at any time in your phone\'s settings.</string>
+    <string name="terms_5_title">5. Public Chat and feedback</string>
+    <string name="terms_5_body">Be respectful in Public Chat. Don\'t post other people\'s personal information, offensive content or spam. Feedback you send is stored with your account so we can follow up and improve the service.</string>
+    <string name="terms_6_title">6. Deleting your data</string>
+    <string name="terms_6_body">You can delete your account at any time in Settings → Profile → Delete account. This permanently removes your profile, phone number and address from our servers. Feedback you sent may be kept without your name for service statistics.</string>
+    <string name="terms_7_title">7. Changes to these terms</string>
+    <string name="terms_7_body">We may update these terms when the app changes. We\'ll let you know in the app, and continuing to use it means you accept the new terms. Questions? Contact us in Settings → Contact.</string>
+    <string name="terms_checkbox">I accept and agree to the Terms and Conditions.</string>
+    <string name="terms_continue">Continue</string>
+    <string name="terms_saved">Thank you for accepting the Terms and Conditions.</string>
+
+    <!-- Contact -->
+    <string name="contact_title">Contact</string>
+    <string name="contact_intro">Have a question about your schedule or the app? Reach us here.</string>
+    <string name="contact_email">Email</string>
+    <string name="contact_email_subject">Trash O\' Clock support</string>
+    <string name="contact_phone">Phone</string>
+    <string name="contact_office_name">Municipal Environment Office</string>
+    <string name="contact_office_hours">Mon–Fri, 8:00 AM – 5:00 PM</string>
+    <string name="contact_send_message">Send us a message</string>
+
+    <!-- Feedback -->
+    <string name="feedback_title">Feedback</string>
+    <string name="feedback_question">How do you like our app?</string>
+    <string name="feedback_tap_face">Tap a face to rate</string>
+    <string name="feedback_rating_1">Very bad</string>
+    <string name="feedback_rating_2">Bad</string>
+    <string name="feedback_rating_3">Okay</string>
+    <string name="feedback_rating_4">Good</string>
+    <string name="feedback_rating_5">Love it!</string>
+    <string name="feedback_comment_label">Tell us more (optional)</string>
+    <string name="feedback_comment_hint">What can we improve?</string>
+    <string name="feedback_submit">Submit</string>
+    <string name="feedback_thanks">Thank you!</string>
+
+    <!-- Help and Support -->
+    <string name="help_title">Help and Support</string>
+    <string name="help_heading">How can we help you?</string>
+    <string name="help_search_hint">Search for help</string>
+    <string name="help_no_results">No questions match your search.</string>
+    <string name="faq_general">General</string>
+    <string name="faq_account">Account</string>
+    <string name="faq_services">Services</string>
+    <string name="faq_schedule_q">How is my schedule decided?</string>
+    <string name="faq_schedule_a">Your schedule is based on the barangay you chose when you signed up. Each barangay has its own pickup days and time, set by the local government. If you move, change your barangay in Settings → Profile → Edit Profile, and Home will show the new schedule.</string>
+    <string name="faq_track_q">How can I track the garbage truck\'s location?</string>
+    <string name="faq_track_a">Tap Track your Truck in the middle of the bottom bar on Home. Live truck tracking is coming soon: when it\'s ready, it will show where the truck is and how close it is to your pick-up point.</string>
+    <string name="faq_missed_q">What if the truck missed my street?</string>
+    <string name="faq_missed_a">First check the announcements on Home for delays. If there\'s none, contact the Municipal Environment Office in Settings → Contact.</string>
+    <string name="faq_reset_password_q">How can I reset my password?</string>
+    <string name="faq_reset_password_a">If you know your current password, go to Settings → Profile → Edit Profile and tap Change next to Password. Because you log in with your phone number, there\'s no reset email. If you forgot your password, contact us in Settings → Contact and we\'ll help you get back in.</string>
+    <string name="faq_update_info_q">How do I update my personal information?</string>
+    <string name="faq_update_info_a">Go to Settings → Profile → Edit Profile. You can change your full name, house number and street, and barangay, then tap Save Changes. Your phone number is your login ID, so it can\'t be changed.</string>
+    <string name="faq_delete_q">How do I delete my account?</string>
+    <string name="faq_delete_a">Go to Settings → Profile → Delete account and confirm with your password. This permanently removes your profile and address.</string>
+    <string name="faq_notifications_q">How to manage my notifications?</string>
+    <string name="faq_notifications_a">Go to Settings and turn Notification on or off. When it\'s on, you\'ll get a reminder at 7:00 PM the evening before each pickup day in your barangay. On Android 13 and newer, allow notifications when your phone asks.</string>
+    <string name="faq_language_q">How do I change the app language?</string>
+    <string name="faq_language_a">Go to Settings → Language and choose English or Tagalog. The app switches right away.</string>
+    <string name="faq_feedback_q">How do I send feedback?</string>
+    <string name="faq_feedback_a">Go to Settings → Feedback (or Contact → Send us a message), pick a face, add a comment if you like, and tap Submit.</string>
+
+    <!-- Language -->
+    <string name="language_title">Language</string>
+    <string name="language_intro">Choose the language for the app. More languages are on the way.</string>
+    <string name="language_english">English</string>
+    <string name="language_tagalog">Tagalog</string>
+    <string name="language_cebuano">Cebuano</string>
+    <string name="language_ilocano">Ilocano</string>
+    <string name="language_kapampangan">Kapampangan</string>
+
+    <!-- Track Truck -->
+    <string name="track_live">Live</string>
+    <string name="track_offline_chip">Offline</string>
+    <!-- The big ETA, e.g. "5 mins" -->
+    <plurals name="track_minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d mins</item>
+    </plurals>
+    <!-- Shown next to the ETA, e.g. "(800 m)" -->
+    <string name="track_distance_m">(%1$d m)</string>
+    <string name="track_distance_km">(%1$s km)</string>
+    <string name="track_arriving_now">Arriving now</string>
+    <string name="track_on_the_way">The garbage truck is on its way to the nearest collection point.</string>
+    <string name="track_next_stop">Next stop: %1$s</string>
+    <string name="track_outside_area_title">Truck is outside the service area</string>
+    <string name="track_outside_area_message">The truck\'s location is too far from your barangay\'s collection points. It may be a GPS error.</string>
+    <string name="track_offline_title">Truck offline</string>
+    <string name="track_offline_message">The garbage truck isn\'t on its route right now. Check your schedule on Home for the next collection.</string>
+    <string name="track_last_seen">Last seen: %1$s</string>
+    <string name="track_loading">Looking for your truck…</string>
+    <string name="track_no_truck_title">No truck yet</string>
+    <string name="track_no_truck">No garbage truck has been set up for your barangay yet.</string>
+    <string name="track_no_barangay">Your profile has no barangay, so there\'s no truck to track. Add one in Settings → Profile → Edit Profile.</string>
+    <string name="track_no_points">No collection points for your barangay yet.</string>
+    <string name="track_no_internet">No internet connection. The map and truck location can\'t update.</string>
+    <string name="track_error_title">Something went wrong</string>
+    <string name="track_error_truck">Couldn\'t load the truck: %1$s</string>
+    <string name="track_error_points">Couldn\'t load collection points: %1$s</string>
+    <string name="track_recenter">Re-center on truck</string>
+    <string name="track_truck_marker">Garbage truck</string>
+    <string name="driver_mode">Driver Mode</string>
+    <string name="driver_mode_on">Sharing this phone\'s location as the truck</string>
+    <string name="driver_mode_off">Turn on to share your location as the truck</string>
+    <string name="driver_permission_needed">Driver Mode needs location access. Allow it when your phone asks, or in your phone\'s Settings → Apps → Trash O\' Clock → Permissions.</string>
+    <string name="driver_error_location">Couldn\'t start GPS: %1$s</string>
+    <string name="driver_error_write">Couldn\'t send the truck\'s location: %1$s</string>
+    <string name="driver_error_no_truck">Your barangay has no truck in Firestore yet, so Driver Mode turned off.</string>
 </resources>

@@ -35,8 +35,8 @@ import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -49,32 +49,39 @@ import com.example.trashoclock.R
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.trashoclock.ui.chat.ChatScreen
 import com.example.trashoclock.ui.chat.ChatViewModel
-import com.example.trashoclock.ui.components.showComingSoon
 import com.example.trashoclock.ui.home.HomeScreen
+import com.example.trashoclock.ui.track.TrackTruckScreen
 import com.example.trashoclock.ui.theme.FieldBorder
 import com.example.trashoclock.ui.theme.GreenDark
 import com.example.trashoclock.ui.theme.ShadowGreen
 import com.example.trashoclock.ui.theme.TextMuted
+import com.example.trashoclock.ui.theme.SurfaceColor
 import com.example.trashoclock.ui.theme.TrashOClockTheme
 import com.example.trashoclock.ui.theme.poppins
 
-enum class Tab { Home, Chat }
+enum class Tab { Home, Track, Chat }
 
 private val NavBarHeight = 80.dp
 
-/** Home and Public Chat, sharing the bottom nav bar. */
+/** Home, Track Truck and Public Chat, sharing the bottom nav bar. [onSignedOut] runs when no one is logged in. */
 @Composable
-fun MainScreen(chatViewModel: ChatViewModel = viewModel()) {
+fun MainScreen(onSignedOut: () -> Unit, onOpenSettings: () -> Unit, chatViewModel: ChatViewModel = viewModel()) {
     var tab by rememberSaveable { mutableStateOf(Tab.Home) }
     val bottomInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val contentPadding = PaddingValues(bottom = NavBarHeight + bottomInset)
 
-    // Back from Public Chat returns to Home, matching the header's back arrow
-    BackHandler(enabled = tab == Tab.Chat) { tab = Tab.Home }
+    // Back from Public Chat or Track Truck returns to Home, matching their back arrows
+    BackHandler(enabled = tab != Tab.Home) { tab = Tab.Home }
 
     Box(Modifier.fillMaxSize()) {
         when (tab) {
-            Tab.Home -> HomeScreen(contentPadding)
+            Tab.Home -> HomeScreen(contentPadding, onSignedOut, onOpenSettings)
+            Tab.Track -> TrackTruckScreen(
+                contentPadding = contentPadding,
+                onBack = { tab = Tab.Home },
+                onOpenSettings = onOpenSettings,
+                onSignedOut = onSignedOut,
+            )
             Tab.Chat -> ChatScreen(
                 messages = chatViewModel.messages,
                 onSend = chatViewModel::send,
@@ -92,14 +99,13 @@ fun MainScreen(chatViewModel: ChatViewModel = viewModel()) {
 
 @Composable
 fun BottomNavBar(selected: Tab, onSelect: (Tab) -> Unit, modifier: Modifier = Modifier) {
-    val context = LocalContext.current
     val shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
     Box(modifier.fillMaxWidth()) {
         Box(
             Modifier
                 .fillMaxWidth()
                 .dropShadow(shape, Shadow(radius = 7.dp, color = ShadowGreen.copy(alpha = 0.12f), offset = DpOffset(0.dp, (-3).dp)))
-                .background(Color.White, shape)
+                .background(SurfaceColor, shape)
                 .border(1.dp, FieldBorder, shape)
                 .navigationBarsPadding()
                 .height(NavBarHeight)
@@ -113,7 +119,7 @@ fun BottomNavBar(selected: Tab, onSelect: (Tab) -> Unit, modifier: Modifier = Mo
             ) {
                 NavItem(
                     icon = if (selected == Tab.Home) R.drawable.ic_nav_home_active else R.drawable.ic_nav_home,
-                    label = "Home",
+                    label = stringResource(R.string.nav_home),
                     selected = selected == Tab.Home,
                     onClick = { onSelect(Tab.Home) },
                     modifier = Modifier.weight(1f),
@@ -122,7 +128,7 @@ fun BottomNavBar(selected: Tab, onSelect: (Tab) -> Unit, modifier: Modifier = Mo
                 Spacer(Modifier.weight(1f))
                 NavItem(
                     icon = R.drawable.ic_nav_chat,
-                    label = "Public Chat",
+                    label = stringResource(R.string.public_chat),
                     selected = selected == Tab.Chat,
                     onClick = { onSelect(Tab.Chat) },
                     modifier = Modifier.weight(1f),
@@ -136,14 +142,15 @@ fun BottomNavBar(selected: Tab, onSelect: (Tab) -> Unit, modifier: Modifier = Mo
                 .offset(y = (-12).dp)
                 .size(width = 110.dp, height = 90.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .clickable(role = Role.Button) { showComingSoon(context) }
+                .clickable(role = Role.Tab) { onSelect(Tab.Track) }
+                .semantics { this.selected = selected == Tab.Track }
         ) {
             Image(painterResource(R.drawable.ic_track_circle), contentDescription = null, modifier = Modifier.offset(23.dp, 0.dp))
             Image(painterResource(R.drawable.ic_truck), contentDescription = null, modifier = Modifier.offset(33.dp, 19.dp))
             Text(
-                "Track your Truck",
-                style = poppins(11, FontWeight.Medium),
-                color = TextMuted,
+                stringResource(R.string.track_truck),
+                style = poppins(11, if (selected == Tab.Track) FontWeight.Bold else FontWeight.Medium),
+                color = if (selected == Tab.Track) GreenDark else TextMuted,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -206,5 +213,5 @@ private fun NavItem(
 @Preview(widthDp = 390, heightDp = 844)
 @Composable
 private fun MainScreenPreview() {
-    TrashOClockTheme { MainScreen() }
+    TrashOClockTheme { MainScreen(onSignedOut = {}, onOpenSettings = {}) }
 }
